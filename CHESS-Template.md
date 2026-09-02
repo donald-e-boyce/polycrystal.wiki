@@ -24,8 +24,8 @@ matl_key = "lshr_660C"
 poly_key = "ms"
 
 # These are base names of neper meshes already generated.
-mesh_key = "seeds-050"
-mesh_key = "seeds-025"
+mesh_key = "vor-025"
+mesh_key = "vor-050"
 
 # This is a load state, between 0 and 12 inclusive.
 defm_key = 12
