@@ -1,12 +1,12 @@
 # Chess Template
 
-This is an example template to illustrate how to use the `polycrystalx` package on CHESS far field HEDM results. For the example, we use data from a torsion experiment at APS in 2019.  Measurements were taken at zero load and at 12 load steps. The full data set has over 1,200 grains, but we only use about 100 to keep the exmaple simpler. The material used was LSHR, a nickel alloy. The example runs elastic simulations on any or all load states.
+This is an example template to illustrate how to use the `polycrystalx` package on CHESS far field HEDM results. For the example, we use data from a torsion experiment at APS in 2019.  Measurements were taken at zero load and at 12 load steps. The full data set has over 1,200 grains, but we only use about 100 to keep the example simpler. The material used was LSHR, a nickel alloy. The example runs elastic simulations on any or all load states.
 
 The `jobs` directory is a python package that contains the infrastructure to set up the inputs.  The main input is in the `jobs/__init__.py` file. You can set up suites of jobs in the `jobs/batch.py` file.   The core template (no just for CHESS data) provides the layout of the `jobs` package.
 
 ## Running
 
-To the simulation, use the `pxx_job` command with `mpirun`.
+To run the simulation, use the `pxx_job` command with `mpirun`.
 
 ```
 mpirun -n 2 pxx_job jobs
@@ -34,7 +34,7 @@ jobkey = (matl_key, poly_key, mesh_key, defm_key)
 job = batch.get_job(jobkey)
 ```
 
-Each job is defined by four inputs: the material, the microstructure, the mesh and the deformation.  Here is the material is `lshr_660C`. The microstructure a Voronoi tessellation based on the centroids and orientations in the unlaoded state.  There are two meshes: one with a resolution of 50 microns and one with 25. There is command line script to generate meshes of any resolution.  Finally, the deformation is torsion with a twist angle depending on the load state.
+Each job is defined by four inputs: the material, the microstructure, the mesh and the deformation.  Here the material is `lshr_660C`. The microstructure is a Voronoi tessellation based on the centroids and orientations in the unlaoded state.  There are two meshes: one with a resolution of 50 microns and one with 25. There is a command line script to generate meshes of any resolution.  Finally, the deformation is torsion with a twist angle depending on the load state.
 
 When the job runs, it writes output files into the `Outputs` directory with a path and a name based on the inputs. It writes the finite element to an HDF5 file with a standard XDMF header file (`output.XDMF`) and another header for viewing with paraview (`paraview.XDMF`). It also writes a numpy grain data file (`grain-averages.npz`)  with grain volumes, grain averaged strain and stress tensors.
 
@@ -94,13 +94,13 @@ class MeshInput:
         )
     ...
 ```
-The `polycrystalx` mesh input object takes a name (as all do), the source (in this case a gmsh file), the exents (for determination of boundary sections), the cell type (tetrahedron) and boundary sections (for a box, these are determined from the extents).
+The `polycrystalx` mesh input object takes a name (as all do), the source (in this case a gmsh file), the extents (for determination of boundary sections), the cell type (tetrahedron) and boundary sections (for a box, these are determined from the extents).
 
 For this demo example, the meshes are built using a script `run_neper.py` that uses `neper` and `gmsh` to make the mesh input file, which is placed in the `jobs/data` directory.  So the `key` here is the basename of the mesh.
 
 
 ### Microstructure Input
-For the `polycrystalx` microstructure input, here is the
+For the `polycrystalx` microstructure input, here is the code for the polycrystal (microstructure) input:
 
 ```
 class PolycrystalInput:
@@ -156,4 +156,4 @@ class DeformationInput:
 
 ```
 
-In this example, our deformation is torsion, and e have to provide the body force density and the boundary conditions, being some combination of specified displacements and tractions.  From the experimental data, there is a list of angular displacements for each state.  We construct the appropriate boundary conditions from that data.
+In this example, our deformation is torsion, and we have to provide the body force density and the boundary conditions, being some combination of specified displacements and tractions.  From the experimental data, there is a list of angular displacements for each state.  We construct the appropriate boundary conditions from that data.
