@@ -2,16 +2,22 @@
 
 This is an example template to illustrate how to use the `polycrystalx` package on CHESS far field HEDM results. For the example, we use data from a torsion experiment at APS in 2019.  Measurements were taken at zero load and at 12 load steps. The full data set has over 1,200 grains, but we only use about 100 to keep the example simpler. The material used was LSHR, a nickel alloy. The example runs elastic simulations on any or all load states.
 
-The `jobs` directory is a python package where you define and assemble the inputs for your simulations.  The `jobs.batch` module is the highest level interface, where you assemble job inputs into individual jobs or suites of jobs from simple `job keys`.  The `jobs.job_inputs` module contains the infrastructure for generating the `polycrystalx` inputs from the job keys.
+The `jobs` directory is a python package where you define and assemble the inputs for your simulations.  The `jobs.batch` module is the highest level interface, where you put together job inputs into individual jobs or suites of jobs from simple `job keys`.  The `jobs.job_inputs` module contains the infrastructure for generating the `polycrystalx` inputs from the job keys.
 
 ## Running
 
-To run the simulation, use the `pxx_job` command with `mpirun`.
+To run a single simulation, use the `pxx_job` command with `mpirun`. This looks in the specified module (`jobs.batch`, in example below) for a `job` attribute, which contains a list of job keys, and uses that as the simulation input.
+```
+mpirun -n 2 pxx_job jobs.batch
+```
+
+To run a suite of simulations, use the `pxx_suite` command. It also takes the name of a module, and it will look, by default, for a `job_keys`  atrribute, which defines an iterator over lists of job keys. You can also specify a job suite by name as well. 
 
 ```
-mpirun -n 2 pxx_job jobs
+pxx_suite -n 2 jobs.batch
 ```
-This uses processes and loads the `jobs` module.  Here is the `__init__.py` file.
+
+Here is the `jobs.batch` file for this example.
 
 ```
 """Inputs Module"""
