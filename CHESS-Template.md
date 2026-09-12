@@ -20,8 +20,13 @@ pxx_suite -n 2 jobs.batch
 Here is the `jobs.batch` file for this example.
 
 ```
-"""Inputs Module"""
-from . import batch
+"""Batch jobs"""
+import itertools
+
+from .job_inputs import get_job
+
+
+# ==================== Single job.
 
 # Material key is an entry in the materials database (in jobs/data).
 matl_key = "lshr_660C"
@@ -37,9 +42,21 @@ mesh_key = "vor-050"
 defm_key = 12
 
 jobkey = (matl_key, poly_key, mesh_key, defm_key)
-job = batch.get_job(jobkey)
-```
+job = get_job(jobkey)
 
+
+# ==================== Suites of jobs
+
+
+# Define the suite of jobs.
+
+matl_keys = ["lshr_660C"]
+poly_keys = ["ms"]
+mesh_keys = ["vor-050"]
+defm_keys = list(range(4))
+
+job_keys = itertools.product(matl_keys, poly_keys, mesh_keys, defm_keys)
+```
 Each job is defined by four inputs: the material, the microstructure, the mesh and the deformation.  Here the material is `lshr_660C`. The microstructure is a Voronoi tessellation based on the centroids and orientations in the unlaoded state.  There are two meshes: one with a resolution of 50 microns and one with 25. There is a command line script to generate meshes of any resolution.  Finally, the deformation is torsion with a twist angle depending on the load state.
 
 When the job runs, it writes output files into the `Outputs` directory with a path and a name based on the inputs. It writes the finite element to an HDF5 file with a standard XDMF header file (`output.XDMF`) and another header for viewing with paraview (`paraview.XDMF`). It also writes a numpy grain data file (`grain-averages.npz`)  with grain volumes, grain averaged strain and stress tensors.
