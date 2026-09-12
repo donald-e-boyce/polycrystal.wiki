@@ -2,7 +2,7 @@
 
 This is an example template to illustrate how to use the `polycrystalx` package on CHESS far field HEDM results. For the example, we use data from a torsion experiment at APS in 2019.  Measurements were taken at zero load and at 12 load steps. The full data set has over 1,200 grains, but we only use about 100 to keep the example simpler. The material used was LSHR, a nickel alloy. The example runs elastic simulations on any or all load states.
 
-The `jobs` directory is a python package that contains the infrastructure to set up the inputs.  The main input is in the `jobs/__init__.py` file. You can set up suites of jobs in the `jobs/batch.py` file.   The core template (no just for CHESS data) provides the layout of the `jobs` package.
+The `jobs` directory is a python package where you define and assemble the inputs for your simulations.  The `jobs.batch` module is the highest level interface, where you assemble job inputs into individual jobs or suites of jobs from simple `job keys`.  The `jobs.job_inputs` module contains the infrastructure for generating the `polycrystalx` inputs from the job keys.
 
 ## Running
 
