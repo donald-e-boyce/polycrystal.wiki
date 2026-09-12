@@ -55,6 +55,9 @@ poly_keys = ["ms"]
 mesh_keys = ["vor-050"]
 defm_keys = list(range(4))
 
+# The `itertools.product` function generates all combinations of items, one from
+# each list.  In this case, it will generate all the deformations for a single
+# material, microstructure and mesh.
 job_keys = itertools.product(matl_keys, poly_keys, mesh_keys, defm_keys)
 ```
 Each job is defined by four inputs: the material, the microstructure, the mesh and the deformation.  Here the material is `lshr_660C`. The microstructure is a Voronoi tessellation based on the centroids and orientations in the unlaoded state.  There are two meshes: one with a resolution of 50 microns and one with 25. There is a command line script to generate meshes of any resolution.  Finally, the deformation is torsion with a twist angle depending on the load state.
